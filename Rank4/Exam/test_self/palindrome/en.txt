@@ -1,0 +1,32 @@
+Exercise: List Palindromic Words
+Problem Statement
+Write a Python function that takes a list of strings as a parameter and returns all palindromic words sorted in ascending alphabetical order.
+
+A palindrome is a word that reads the same forwards and backwards, ignoring uppercase and lowercase differences. For example, "abba", "RaceCar", and "Aa" are palindromes, while "hello" is not.
+
+The function should preserve the original capitalization of each word in the result. If no palindromes are found or the input list is empty, it should return an empty list.
+Function Signature
+def list_palindromes(words: list[str]) -> list[str]:
+
+
+
+Examples
+Input
+list_palindromes(["abba", "aab", "hoh", "aaaaaaaaaa", "va"])
+Output
+["aaaaaaaaaa", "abba", "hoh"]
+
+Input
+list_palindromes(["RaceCar", "level", "python", "madam"])
+Output
+["RaceCar", "level", "madam"]
+
+Input
+list_palindromes(["ABC", "aba", "Aa", "xyz"])
+Output
+["Aa", "aba"]
+
+Input
+list_palindromes([])
+Output
+[]

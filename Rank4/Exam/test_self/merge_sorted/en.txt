@@ -1,0 +1,31 @@
+Exercise: Merge and Sort Multiple Lists
+Problem Statement
+Write a Python function that takes a list of lists as a parameter, merges all inner lists into a single list, and returns the result sorted in ascending order.
+
+The inner lists do not need to be sorted beforehand. Duplicate elements should be preserved, and empty inner lists should be handled correctly.
+
+If the input list is empty, the function should return an empty list.
+Function Signature
+def merge_sorted_lists(lists: list[list[int]]) -> list[int]:
+
+
+Examples
+Input
+merge_sorted_lists([[1, 2, 4, 3], [5, 1, 5, 23], [21, 7, 0]])
+Output
+[0, 1, 1, 2, 3, 4, 5, 5, 7, 21, 23]
+
+Input
+merge_sorted_lists([[3, 1], [2, 0]])
+Output
+[0, 1, 2, 3]
+
+Input
+merge_sorted_lists([[], [10, 5], [3]])
+Output
+[3, 5, 10]
+
+Input
+merge_sorted_lists([])
+Output
+[]

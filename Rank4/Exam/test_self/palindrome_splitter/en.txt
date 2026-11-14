@@ -1,0 +1,39 @@
+Exercise: Palindrome Splitter
+Problem Statement
+Write a Python function that takes a string as a parameter and determines how many cuts are needed to split it into palindromic substrings.
+
+A palindrome is a sequence of characters that reads the same forwards and backwards.
+
+The function should use a greedy approach: starting from the beginning of the string, find the longest palindromic substring, remove it, and repeat the process with the remaining characters.
+
+Each split between two palindromic substrings counts as one cut. If the entire string is already a palindrome or the input is empty, the function should return 0.
+Function Signature
+def palindrome_spliter(s1: str) -> int:
+
+
+
+Examples
+Input
+palindrome_spliter("abbab")
+Output
+1
+
+Input
+palindrome_spliter("racecar")
+Output
+0
+
+Input
+palindrome_spliter("abc")
+Output
+2
+
+Input
+palindrome_spliter("aab")
+Output
+1
+
+Input
+palindrome_spliter("")
+Output
+0
