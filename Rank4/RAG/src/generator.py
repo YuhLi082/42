@@ -22,13 +22,6 @@ _THINK = re.compile(r"<think>.*?</think>", re.DOTALL)
 
 def read_span(source: MinimalSource, cache: Dict[str, str]) -> str:
     """Return the text a source points to, reading each file once.
-
-    Args:
-        source: File path and character range.
-        cache: File contents already read, keyed by path.
-
-    Returns:
-        The referenced text, or an empty string if unreadable.
     """
     if source.file_path not in cache:
         try:
@@ -51,11 +44,6 @@ class Generator:
         max_new_tokens: int = 256,
     ) -> None:
         """Load the tokenizer and model on CPU.
-
-        Args:
-            model_name: Hugging Face model id.
-            max_context_tokens: Token budget for retrieved snippets.
-            max_new_tokens: Maximum length of a generated answer.
         """
         hf_logging.set_verbosity_error()
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
@@ -66,12 +54,6 @@ class Generator:
 
     def _build_context(self, contexts: List[Tuple[str, str]]) -> str:
         """Join snippets, best first, until the token budget is used.
-
-        Args:
-            contexts: (file_path, text) pairs in ranking order.
-
-        Returns:
-            Context block for the prompt.
         """
         parts: List[str] = []
         used = 0
@@ -86,13 +68,6 @@ class Generator:
 
     def answer(self, question: str, contexts: List[Tuple[str, str]]) -> str:
         """Generate an answer grounded in the given snippets.
-
-        Args:
-            question: The user question.
-            contexts: (file_path, text) pairs in ranking order.
-
-        Returns:
-            The model's answer as plain text.
         """
         context = self._build_context(contexts)
         messages = [

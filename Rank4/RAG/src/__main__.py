@@ -27,15 +27,10 @@ DEFAULT_MODEL = "Qwen/Qwen3-0.6B"
 
 def _safe(func: F) -> F:
     """Turn any exception raised by a command into a short error line.
-
-    Args:
-        func: A CLI command.
-
-    Returns:
-        The wrapped command, exiting with status 1 on failure.
     """
     @functools.wraps(func)
     def wrapper(*args: Any, **kwargs: Any) -> None:
+        """Run the command and turn any exception into an error line."""
         try:
             func(*args, **kwargs)
         except KeyboardInterrupt:
@@ -49,18 +44,6 @@ def _safe(func: F) -> F:
 
 def _check_int(name: str, value: Any, low: int, high: int) -> int:
     """Validate that value is an int within [low, high].
-
-    Args:
-        name: Option name, used in the error message.
-        value: Value received from the command line.
-        low: Smallest allowed value.
-        high: Largest allowed value.
-
-    Returns:
-        The validated value.
-
-    Raises:
-        ValueError: If value is not an int or out of range.
     """
     if isinstance(value, bool) or not isinstance(value, int):
         raise ValueError(f"--{name} must be an integer, got {value!r}")

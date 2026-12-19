@@ -16,12 +16,6 @@ class Retriever:
 
     def __init__(self, index_dir: str) -> None:
         """Load the BM25 model and chunk table from index_dir.
-
-        Args:
-            index_dir: Directory written by build_index.
-
-        Raises:
-            FileNotFoundError: If the index has not been built yet.
         """
         bm25_path = os.path.join(index_dir, BM25_DIR)
         chunks_path = os.path.join(index_dir, CHUNKS_FILE)
@@ -35,14 +29,6 @@ class Retriever:
 
     def search(self, query: str, k: int) -> List[Chunk]:
         """Return the k chunks that best match the query.
-
-        Args:
-            query: Natural-language question.
-            k: Number of results wanted.
-
-        Returns:
-            Best chunks first. Empty when k <= 0 or when no query
-            term exists in the index.
         """
         if k <= 0:
             return []
@@ -55,13 +41,6 @@ class Retriever:
 
     def search_sources(self, query: str, k: int) -> List[MinimalSource]:
         """Run search and convert the chunks to MinimalSource objects.
-
-        Args:
-            query: Natural-language question.
-            k: Number of results wanted.
-
-        Returns:
-            Source locations, best first.
         """
         return [
             MinimalSource(

@@ -13,8 +13,10 @@ wheels/
 .mypy_cache/
 .pytest_cache/
 
-# Data: corpus, index, outputs (evaluator generates these)
+# Data: corpus, datasets, index, outputs (evaluator provides/generates these)
 data/
 
-# Grader binary (never commit, never import)
+# Grader binary and correction scripts (never commit, never import)
 moulinette*
+exams/
+evaluations/

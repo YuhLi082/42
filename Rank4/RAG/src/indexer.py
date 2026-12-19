@@ -18,12 +18,6 @@ BM25_DIR = "bm25"
 
 def collect_files(raw_dir: str) -> List[str]:
     """List corpus files to index, in a stable order.
-
-    Args:
-        raw_dir: Root of the raw corpus, e.g. data/raw.
-
-    Returns:
-        Paths written as raw_dir/..., matching the ground truth.
     """
     paths: List[str] = []
     for root, dirs, files in os.walk(os.path.normpath(raw_dir)):
@@ -36,17 +30,6 @@ def collect_files(raw_dir: str) -> List[str]:
 
 def build_index(raw_dir: str, output_dir: str, max_chunk_size: int) -> int:
     """Chunk every corpus file, build BM25 and save both to disk.
-
-    Args:
-        raw_dir: Root of the raw corpus.
-        output_dir: Directory receiving the index files.
-        max_chunk_size: Maximum chunk width in characters.
-
-    Returns:
-        Number of chunks indexed.
-
-    Raises:
-        ValueError: If no chunk could be produced.
     """
     chunks: List[Chunk] = []
     for path in tqdm(collect_files(raw_dir), desc="Chunking"):

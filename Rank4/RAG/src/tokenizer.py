@@ -14,16 +14,9 @@ _STOPWORDS = frozenset({
 
 def tokenize(text: str) -> List[str]:
     """Split text into lowercase search terms.
-
     Every identifier is kept whole and also broken into its
     snake_case and CamelCase parts. Stopwords and single
     characters are dropped.
-
-    Args:
-        text: Any question, code or documentation text.
-
-    Returns:
-        The list of terms, in order, with repetitions.
     """
     tokens: List[str] = []
     for word in _WORD.findall(text):
